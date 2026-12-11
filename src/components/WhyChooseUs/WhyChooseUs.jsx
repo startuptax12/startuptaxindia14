@@ -34,7 +34,7 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            eyebrow="WHY TAX HEAD LLP"
+            eyebrow="WHY STARTUP TAX INDIA"
             title="Business compliance, made simpler."
             description="Get the clarity, expertise, and ongoing support you need to focus on growing your business."
           />

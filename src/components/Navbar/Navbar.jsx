@@ -1,28 +1,21 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
-/* =========================================================
-   NAVBAR LINKS
-   ========================================================= */
-
 const navbarLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "GST Solutions", href: "#gst-calculator" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "About Us", href: "#why-us" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Services", href: "/services" },
+  { label: "GST Solutions", href: "/gst-solutions" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-
-  /* =========================================================
-     HANDLE SCROLL
-     ========================================================= */
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,10 +33,6 @@ export default function Navbar() {
     };
   }, []);
 
-  /* =========================================================
-     CLOSE MENU ON DESKTOP RESIZE
-     ========================================================= */
-
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 820) {
@@ -57,10 +46,6 @@ export default function Navbar() {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
-
-  /* =========================================================
-     CLOSE MENU WITH ESCAPE KEY
-     ========================================================= */
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -76,16 +61,8 @@ export default function Navbar() {
     };
   }, []);
 
-  /* =========================================================
-     NAVIGATION HANDLER
-     ========================================================= */
-
   const handleNavigation = () => {
     setMenuOpen(false);
-  };
-
-  const handleMenuToggle = () => {
-    setMenuOpen((previous) => !previous);
   };
 
   return (
@@ -96,10 +73,9 @@ export default function Navbar() {
     >
       <div className="gst-navbar__container">
 
-        {/* BRAND / LOGO */}
-
-        <a
-          href="#home"
+        {/* LOGO */}
+        <Link
+          to="/"
           className="gst-navbar__brand"
           onClick={handleNavigation}
           aria-label="Startup Tax India Home"
@@ -109,10 +85,9 @@ export default function Navbar() {
             alt="Startup Tax India"
             className="gst-navbar__logo"
           />
-        </a>
+        </Link>
 
-        {/* NAVIGATION MENU */}
-
+        {/* NAVIGATION */}
         <nav
           id="gst-navbar-menu"
           className={`gst-navbar__menu ${
@@ -121,45 +96,41 @@ export default function Navbar() {
           aria-label="Main navigation"
         >
           {navbarLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               className="gst-navbar__link"
               onClick={handleNavigation}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
-          {/* NAVBAR CTA */}
-
-          <a
-            href="#contact"
+          {/* TALK TO EXPERT - CONTACT PAGE */}
+          <Link
+            to="/contact"
             className="gst-navbar__cta"
             onClick={handleNavigation}
           >
             Talk to Expert
-          </a>
+          </Link>
         </nav>
 
         {/* MOBILE MENU BUTTON */}
-
         <button
           type="button"
           className="gst-navbar__toggle"
           aria-label={
-            menuOpen
-              ? "Close navigation menu"
-              : "Open navigation menu"
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={menuOpen}
           aria-controls="gst-navbar-menu"
-          onClick={handleMenuToggle}
+          onClick={() => setMenuOpen((previous) => !previous)}
         >
           {menuOpen ? (
-            <X size={22} strokeWidth={2} />
+            <X size={22} aria-hidden="true" />
           ) : (
-            <Menu size={22} strokeWidth={2} />
+            <Menu size={22} aria-hidden="true" />
           )}
         </button>
 
