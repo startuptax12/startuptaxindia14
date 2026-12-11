@@ -66,7 +66,7 @@ const HomeContact = lazy(() =>
 
 // About Us Page
 const AboutUs = lazy(() =>
-  import("./pages/AboutUs/AboutUs")
+  import("./pages/AboutUS/AboutUs")
 );
 
 // Dedicated Services Page
